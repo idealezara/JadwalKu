@@ -14,15 +14,26 @@
 <!-- POPUP GANTI HARI -->
 <div id="popup-overlay" class="hidden">
   <div class="popup-box">
-    <div class="popup-icon">🌅</div>
+    <div class="popup-icon">
+      <i class="fa-solid fa-calendar-day" style="color: var(--green); filter: drop-shadow(0 2px 8px var(--g-glow));"></i>
+    </div>
+    
     <h2>Hari baru nih!</h2>
     <p>Mau bikin jadwal baru buat hari ini?</p>
+    
     <div class="popup-buttons">
-      <button id="btn-new-day">Yuk, bikin baru!</button>
-      <button id="btn-keep-old" class="btn-secondary">Lanjut yang kemarin</button>
+      <button id="btn-new-day">
+        <i class="fa-solid fa-broom" style="margin-right: 6px;"></i>Yuk, bikin baru!
+      </button>
+      
+      <button id="btn-keep-old" class="btn-secondary">
+        <i class="fa-solid fa-arrow-right-play" style="margin-right: 6px;"></i>Lanjut yang kemarin
+      </button>
     </div>
+    
     <label class="suppress-label">
       <input type="checkbox" id="suppress-checkbox"/>
+      <i class="fa-solid fa-eye-slash" style="font-size: 0.8rem; color: var(--text-mute);"></i>
       Sembunyikan popup ini selama 3 hari
     </label>
   </div>
