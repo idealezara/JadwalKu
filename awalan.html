@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>JadwalKu — Splash</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -63,9 +63,10 @@
   .theme-btn{
     width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);
     background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;
-    font-size:18px;transition:all .2s;box-shadow:var(--shadow);
+    font-size:18px;transition:all .2s;box-shadow:var(--shadow);color:var(--text);
   }
   .theme-btn:hover{transform:scale(1.08);border-color:var(--accent);}
+  [data-theme="dark"] .theme-btn i{color:#ffffff;}
 
   .hero{max-width:520px;width:100%;text-align:center;}
 
@@ -118,7 +119,7 @@
     padding:6px 14px;border-radius:100px;
     border:1px solid var(--border);
   }
-  .feat-tag svg{width:14px;height:14px;stroke:var(--accent);stroke-width:2.5;fill:none;flex-shrink:0;}
+  .feat-tag i{font-size:13px;color:var(--accent);flex-shrink:0;}
 
   .cta-area{display:flex;flex-direction:column;align-items:center;gap:12px;animation:fadeUp .4s .5s both;}
 
@@ -132,7 +133,7 @@
   }
   .btn-main:hover{background:var(--btn-hover);transform:translateY(-2px);}
   .btn-main:active{transform:translateY(0);}
-  .btn-main svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.5;fill:none;}
+  .btn-main i{font-size:16px;}
 
   .hint{font-size:12px;color:var(--text2);}
 
@@ -163,7 +164,7 @@
     box-shadow:var(--shadow);
     transition:background .3s,border-color .3s;
   }
-  .mini-card .mc-icon{font-size:22px;margin-bottom:2px;}
+  .mini-card .mc-icon{font-size:20px;margin-bottom:4px;color:var(--accent);}
   .mini-card .mc-label{font-size:11px;color:var(--text2);font-weight:500;}
   .mini-card .mc-val{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
 </style>
@@ -175,7 +176,9 @@
   <div class="deco-blob"></div>
 
   <div class="top-bar">
-    <button class="theme-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+    <button class="theme-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+      <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
   </div>
 
   <div class="hero">
@@ -187,22 +190,22 @@
 
     <div class="cards-row">
       <div class="mini-card">
-        <div class="mc-icon">🌅</div>
+        <div class="mc-icon"><i class="fa-solid fa-cloud-sun"></i></div>
         <div class="mc-label">Pagi</div>
         <div class="mc-val">00–11</div>
       </div>
       <div class="mini-card">
-        <div class="mc-icon">☀️</div>
+        <div class="mc-icon"><i class="fa-solid fa-sun"></i></div>
         <div class="mc-label">Siang</div>
         <div class="mc-val">12–14</div>
       </div>
       <div class="mini-card">
-        <div class="mc-icon">🌤</div>
+        <div class="mc-icon"><i class="fa-solid fa-cloud-moon"></i></div>
         <div class="mc-label">Sore</div>
         <div class="mc-val">15–17</div>
       </div>
       <div class="mini-card">
-        <div class="mc-icon">🌙</div>
+        <div class="mc-icon"><i class="fa-solid fa-moon"></i></div>
         <div class="mc-label">Malam</div>
         <div class="mc-val">18–23</div>
       </div>
@@ -210,19 +213,19 @@
 
     <div class="features">
       <span class="feat-tag">
-        <svg viewBox="0 0 16 16"><polyline points="3,8 6.5,12 13,4"/></svg>
+        <i class="fa-solid fa-fire"></i>
         Daily Streak
       </span>
       <span class="feat-tag">
-        <svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2"/><line x1="2" y1="7" x2="14" y2="7"/></svg>
+        <i class="fa-solid fa-calendar-days"></i>
         Time-Blocking
       </span>
       <span class="feat-tag">
-        <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><polyline points="8,5 8,8 10.5,8"/></svg>
+        <i class="fa-solid fa-chart-simple"></i>
         Progress Harian
       </span>
       <span class="feat-tag">
-        <svg viewBox="0 0 16 16"><path d="M2 12 Q8 2 14 12"/><line x1="2" y1="12" x2="14" y2="12"/></svg>
+        <i class="fa-solid fa-wifi-slash"></i>
         Tanpa Internet
       </span>
     </div>
@@ -231,7 +234,7 @@
       <a href="index.html">
         <button class="btn-main" id="startBtn">
           Mulai Atur Jadwal
-          <svg viewBox="0 0 20 20"><line x1="4" y1="10" x2="16" y2="10"/><polyline points="11,5 16,10 11,15"/></svg>
+          <i class="fa-solid fa-arrow-right"></i>
         </button>
       </a>
       <p class="hint">Semua data tersimpan di perangkatmu · Gratis selamanya</p>
@@ -241,37 +244,32 @@
 
 <script>
 const btn = document.getElementById('themeBtn');
+const icon = document.getElementById('themeIcon');
 const root = document.documentElement;
 let dark = false;
 
 const saved = localStorage.getItem('jadwalku-theme');
-if(saved === 'dark'){dark=true;root.setAttribute('data-theme','dark');btn.textContent='☀️';}
+if(saved === 'dark'){dark=true;root.setAttribute('data-theme','dark');icon.className='fa-solid fa-sun';}
 
 btn.addEventListener('click', () => {
   dark = !dark;
   if(dark){
     root.setAttribute('data-theme','dark');
-    btn.textContent='☀️';
+    icon.className='fa-solid fa-sun';
     localStorage.setItem('jadwalku-theme','dark');
   } else {
     root.removeAttribute('data-theme');
-    btn.textContent='🌙';
+    icon.className='fa-solid fa-moon';
     localStorage.setItem('jadwalku-theme','light');
   }
 });
 
-document.getElementById('startBtn').addEventListener('click', () => {
+document.getElementById('startBtn').addEventListener('click', (e) => {
+  e.preventDefault();
   const splash = document.querySelector('.splash');
-  splash.style.transition='opacity .4s';
+  splash.style.transition='opacity .35s';
   splash.style.opacity='0';
-  setTimeout(()=>{
-    splash.innerHTML = `<div style="z-index:1;position:relative;text-align:center;">
-      <div style="font-size:48px;margin-bottom:1rem">✅</div>
-      <p style="font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;color:var(--text);">Siap masuk ke menu utama!</p>
-      <p style="color:var(--text2);font-size:.9rem;margin-top:.5rem;">Sambungkan tombol ini ke <code>index.html</code> utama kamu.</p>
-    </div>`;
-    splash.style.opacity='1';
-  },400);
+  setTimeout(()=>{ window.location.href='index.html'; },350);
 });
 </script>
 </body>

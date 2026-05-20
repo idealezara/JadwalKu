@@ -2,6 +2,42 @@
    SCRIPT.JS — Daily Productivity Tracker
    ============================================================ */
 
+/* ===== DARK MODE ===== */
+(function() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('jadwalku-theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (saved === 'dark' || (!saved && prefersDark)) {
+    root.setAttribute('data-theme', 'dark');
+  }
+})();
+
+function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  const icon = document.getElementById('theme-icon');
+  const root = document.documentElement;
+
+  function applyTheme(dark) {
+    if (dark) {
+      root.setAttribute('data-theme', 'dark');
+      icon.className = 'fa-solid fa-sun';
+      localStorage.setItem('jadwalku-theme', 'dark');
+    } else {
+      root.removeAttribute('data-theme');
+      icon.className = 'fa-solid fa-moon';
+      localStorage.setItem('jadwalku-theme', 'light');
+    }
+  }
+
+  // Set icon sesuai kondisi awal
+  applyTheme(root.getAttribute('data-theme') === 'dark');
+
+  btn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') !== 'dark');
+  });
+}
+/* ===== END DARK MODE ===== */
+
 /* --- STRUKTUR DATA --- */
 let schedule = [
   { period: 'pagi',  tasks: [] },
@@ -102,7 +138,7 @@ function renderSlot(slot) {
   badge.classList.toggle('all-done', total > 0 && done === total);
 
   if (total === 0) {
-    list.innerHTML = '<li class="empty-msg">Belum ada kegiatan. Yuk tambah!</li>';
+    list.innerHTML = '<li class="empty-msg"><i class="fa-regular fa-calendar-xmark"></i>Belum ada kegiatan.<br/>Yuk tambah!</li>';
   } else {
     slot.tasks.forEach(task => {
       const li = document.createElement('li');
@@ -169,8 +205,31 @@ function checkAndUpdateStreak() {
       localStorage.setItem(KEY_STREAK_DATE, today);
       saveStreak();
       updateStreakDisplay();
-      showToast('Streak naik! Semua tugas selesai!', 3000);
+      showToast('🔥 Streak naik! Semua tugas selesai!', 3000);
     }
+  }
+}
+
+/* Dipanggil saat hari berganti — cek apakah kemarin streak terjaga atau putus */
+function checkStreakBreak() {
+  const today          = getTodayString();
+  const lastStreakDate = localStorage.getItem(KEY_STREAK_DATE);
+
+  // Belum pernah ada streak sama sekali, skip
+  if (!lastStreakDate) return;
+
+  // Hitung selisih hari antara lastStreakDate dan hari ini
+  const last    = new Date(lastStreakDate);
+  const now     = new Date(today);
+  const diffMs  = now - last;
+  const diffDay = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+  // Kalau lebih dari 1 hari sejak streak terakhir → streak putus
+  if (diffDay > 1) {
+    currentStreak = 0;
+    saveStreak();
+    updateStreakDisplay();
+    showToast('Streak hilang! Yuk semangat lagi hari ini 💪', 3500);
   }
 }
 
@@ -248,8 +307,10 @@ function checkDayChange() {
   if (lastDate === today) return;
 
   // Hari berganti — selalu reset centang dulu (wajib, tidak bisa di-suppress)
-  // resetDoneOnly() mengubah data di memory, render dilakukan SETELAH ini oleh init()
   resetDoneOnly();
+
+  // Cek apakah streak putus karena skip sehari
+  checkStreakBreak();
 
   // Cek apakah popup disuppress
   if (suppressUntil && today <= suppressUntil) {
@@ -299,6 +360,7 @@ document.querySelectorAll('.add-task-form input[type="text"]').forEach(inp => {
 
 /* --- INIT --- */
 function init() {
+  initThemeToggle();
   const opt = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
   document.getElementById('today-date').textContent = new Date().toLocaleDateString('id-ID', opt);
   loadStreak();

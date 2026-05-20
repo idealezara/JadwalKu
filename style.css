@@ -45,6 +45,159 @@ html { scroll-behavior: smooth; }
   --r-pill: 999px;
 }
 
+/* ============================================================ DARK MODE ============================================================ */
+[data-theme="dark"] {
+  /* Page bg paling gelap, card lebih terang, input paling terang — kontras jelas */
+  --bg:         #12131a;
+  --bg-card:    #1e2130;
+  --bg-input:   #272a3d;
+
+  --green:      #3ecf8e;
+  --green-hi:   #56e0a6;
+  --green-lo:   #2aab72;
+  --green-soft: #162b22;
+  --green-mid:  #2a4a38;
+  --g-border:   rgba(62,207,142,.22);
+  --g-glow:     rgba(62,207,142,.14);
+
+  --text:       #eaf0f6;
+  --text-soft:  #8ea5bc;
+  --text-mute:  #505d72;
+
+  --red:        #ff7b8a;
+  --red-soft:   #2b1520;
+  --red-border: rgba(255,123,138,.22);
+
+  --gold:       #ffc240;
+  --gold-soft:  #2a1f00;
+
+  --shadow-sm:  0 2px 10px rgba(0,0,0,.35);
+  --shadow-md:  0 6px 28px rgba(0,0,0,.45);
+  --shadow-lg:  0 14px 48px rgba(0,0,0,.55);
+}
+
+[data-theme="dark"] body { background-color: var(--bg); color: var(--text); }
+
+[data-theme="dark"] header {
+  background: #181a26;
+  border-bottom: 1px solid #2e3350;
+}
+
+[data-theme="dark"] .progress-container {
+  background: var(--bg-card);
+  border-color: #2e3350;
+}
+
+[data-theme="dark"] .time-card {
+  background: var(--bg-card);
+  border-color: #2e3350;
+}
+
+[data-theme="dark"] .time-card:hover {
+  border-color: var(--green);
+}
+
+[data-theme="dark"] .task-item {
+  background: var(--bg-input);
+  border-color: #333750;
+}
+
+[data-theme="dark"] .popup-box {
+  background: #1e2130;
+  border-color: #2e3350;
+}
+
+[data-theme="dark"] .popup-box h2 { color: var(--text); }
+[data-theme="dark"] .popup-box p  { color: var(--text-soft); }
+
+[data-theme="dark"] .popup-buttons button.btn-secondary {
+  background: #272a3d;
+  border-color: #333750;
+  color: var(--text-soft);
+}
+
+[data-theme="dark"] .add-task-form input[type="text"] {
+  background: var(--bg-input);
+  border-color: #333750;
+  color: var(--text);
+}
+[data-theme="dark"] .add-task-form input[type="text"]::placeholder { color: var(--text-mute); }
+[data-theme="dark"] .add-task-form input[type="text"]:focus {
+  background: #2e3248;
+  border-color: var(--green);
+}
+
+[data-theme="dark"] .task-item input[type="checkbox"] {
+  background: #272a3d;
+  border-color: #3a3f5c;
+}
+
+[data-theme="dark"] .time-lock-notice {
+  background: #2b1520;
+  border-color: rgba(255,123,138,.22);
+  color: #ff7b8a;
+}
+
+[data-theme="dark"] #toast {
+  background: rgba(30, 33, 48, 0.95);
+  color: var(--text);
+  border-color: rgba(62,207,142,.3);
+  box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+[data-theme="dark"] .streak-box {
+  background: #261f00;
+  border-color: #4a3800;
+}
+[data-theme="dark"] .streak-label { color: #d4961a; }
+[data-theme="dark"] .streak-number { color: var(--gold); }
+
+[data-theme="dark"] .period-badge {
+  background: #1e2a22;
+  border-color: var(--green-mid);
+  color: var(--text-soft);
+}
+[data-theme="dark"] .period-badge.all-done {
+  background: #162b22;
+  border-color: var(--green);
+  color: var(--green);
+}
+
+[data-theme="dark"] .progress-bar-wrap { background: #272a3d; }
+
+[data-theme="dark"] .suppress-label { color: var(--text-mute); }
+[data-theme="dark"] .empty-msg { color: var(--text-mute); }
+[data-theme="dark"] .time-info h2 { color: var(--text); }
+[data-theme="dark"] .time-info small { color: var(--text-mute); }
+[data-theme="dark"] .task-label { color: var(--text); }
+[data-theme="dark"] .task-item.done .task-label { color: var(--text-mute); }
+[data-theme="dark"] .progress-header span:first-child { color: var(--text-mute); }
+[data-theme="dark"] #today-date { color: var(--text-mute); }
+[data-theme="dark"] .theme-toggle-btn { background: #272a3d; border-color: #3a3f5c; color: var(--text); }
+
+/* ============================================================ THEME TOGGLE BUTTON ============================================================ */
+.theme-toggle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--green-mid);
+  background: var(--bg-input);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+  flex-shrink: 0;
+}
+.theme-toggle-btn:hover {
+  border-color: var(--green);
+  background: var(--green-soft);
+  transform: scale(1.08);
+}
+.header-right { display: flex; align-items: center; gap: 12px; }
+
 /* ============================================================ BASE ============================================================ */
 body {
   font-family: 'Inter', sans-serif;
@@ -194,7 +347,8 @@ main {
 .time-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  grid-auto-rows: 320px;
+  gap: 16px;
 }
 
 /* ============================================================ KARTU ============================================================ */
@@ -202,15 +356,17 @@ main {
   background: var(--bg-card);
   border: 1.5px solid var(--green-mid);
   border-radius: var(--r-xl);
-  padding: 22px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   animation: fadeUp .4s cubic-bezier(.22,1,.36,1) both;
   transition: border-color .2s, box-shadow .2s, transform .2s;
   min-width: 0;
-  overflow: hidden;
   box-shadow: var(--shadow-sm);
+  /* Isi penuh cell grid — tidak lebih, tidak kurang */
+  height: 100%;
+  overflow: hidden;
 }
 .time-card:hover {
   border-color: var(--green);
@@ -274,40 +430,26 @@ main {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  min-height: 4px;
-  
-  /* --- TAMBAHAN BIAR BISA SCROLL PAS TUGASNYA BANYAK --- */
-  max-height: 280px;       /* Batasi tinggi maksimal list biar gak melar ke bawah */
-  overflow-y: auto;        /* Otomatis munculin scroll kalau datanya luber */
-  padding-right: 4px;      /* Biar teks tugas gak dempet sama batang scrollbar */
+  gap: 5px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 4px;
 }
 
-/* --- VARIASI: BIKIN BATANG SCROLLBAR-NYA MINI DAN ESTETIK --- */
-.task-list::-webkit-scrollbar {
-  width: 6px;              /* Lebar scrollbar */
-}
-
-.task-list::-webkit-scrollbar-track {
-  background: transparent; /* Background jalur scrollbar dibuat transparan */
-}
-
-.task-list::-webkit-scrollbar-thumb {
-  background: #cbd5e1;     /* Warna scrollbar abu-abu soft manis */
-  border-radius: 10px;     /* Bikin bentuknya membulat halus */
-}
-
-.task-list::-webkit-scrollbar-thumb:hover {
-  background: #2d9d6e;     /* Warna berubah jadi ijo tema lu kalau dideketin mouse */
-}
+/* Scrollbar estetik */
+.task-list::-webkit-scrollbar { width: 4px; }
+.task-list::-webkit-scrollbar-track { background: transparent; }
+.task-list::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 10px; }
+.task-list::-webkit-scrollbar-thumb:hover { background: var(--green); }
 .task-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   background: var(--bg-input);
   border: 1.5px solid transparent;
   border-radius: var(--r-md);
-  padding: 10px 12px;
+  padding: 8px 10px;
   transition: background .15s, border-color .15s;
   animation: itemIn .18s ease both;
   min-width: 0;
@@ -400,25 +542,40 @@ main {
 
 /* ============================================================ EMPTY ============================================================ */
 .empty-msg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-size: .78rem;
   color: var(--text-mute);
-  text-align: center;
-  padding: 12px 0 4px;
   font-style: italic;
+  text-align: center;
+  padding: 0;
+  border: 1.5px dashed var(--green-mid);
+  border-radius: var(--r-lg);
+  margin: 2px 0;
+}
+.empty-msg i {
+  font-size: 1.6rem;
+  color: var(--green-mid);
+  font-style: normal;
+  margin-bottom: 2px;
 }
 
 /* ============================================================ FORM ============================================================ */
-.add-task-form { display: flex; gap: 8px; margin-top: 2px; }
+.add-task-form { display: flex; gap: 7px; margin-top: 0; }
 .add-task-form input[type="text"] {
   flex: 1;
   min-width: 0;
   background: var(--bg-input);
   border: 1.5px solid var(--green-mid);
   border-radius: var(--r-md);
-  padding: 9px 13px;
+  padding: 8px 12px;
   color: var(--text);
   font-family: 'Inter', sans-serif;
-  font-size: .84rem;
+  font-size: .82rem;
   outline: none;
   transition: border-color .15s, box-shadow .15s;
 }
@@ -436,7 +593,7 @@ main {
   background: var(--green);
   border: none;
   border-radius: var(--r-md);
-  padding: 9px 16px;
+  padding: 8px 14px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -450,12 +607,12 @@ main {
 .time-lock-notice {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: var(--red-soft);
   border: 1.5px solid var(--red-border);
   border-radius: var(--r-md);
-  padding: 8px 12px;
-  font-size: .76rem;
+  padding: 6px 10px;
+  font-size: .72rem;
   font-weight: 500;
   color: var(--red);
   flex-shrink: 0;
